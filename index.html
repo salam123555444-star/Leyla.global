@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leyla.Global</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:18px;
+ display:flex;align-items:center;justify-content:center;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#eaf7ff,#d9edff);
+ color:#17395f
+}
+.page{
+ display:none;width:100%;max-width:390px;min-height:570px;
+ padding:30px 23px;background:#fff;border:1px solid #cce6fa;
+ border-radius:28px;text-align:center;
+ box-shadow:0 15px 45px #367db51c
+}
+.page.active{display:block}
+.logo{
+ display:flex;align-items:center;justify-content:center;
+ font-size:30px;font-weight:800;color:#102e52;margin-top:15px
+}
+.logo span{color:#168bd5}
+.verified{
+ margin-left:8px;width:34px;height:34px;display:grid;
+ place-items:center;color:white;background:#168bd5;font-size:22px;
+ clip-path:polygon(50% 0%,63% 8%,78% 3%,85% 18%,98% 27%,94% 43%,100% 55%,90% 68%,91% 83%,75% 87%,65% 100%,50% 92%,35% 100%,25% 87%,9% 83%,10% 68%,0 55%,6% 43%,2% 27%,16% 18%,23% 3%,38% 8%)
+}
+.year{font-size:112px;font-weight:900;letter-spacing:-7px;color:#e0f2fc;margin:25px 0 0}
+.banner{
+ padding:17px 8px;border-radius:35px;
+ background:linear-gradient(90deg,#087dc9,#24a9e8);
+ color:white;font-weight:bold;font-size:18px
+}
+.slogan{font-size:18px;font-style:italic;color:#526c87;margin-top:42px}
+.copyright{font-size:14px;color:#8293a3;margin:28px 0}
+h2{font-size:23px;margin:24px 0 12px}
+p{color:#71869b;line-height:1.5}
+button{
+ width:100%;padding:16px;border:0;border-radius:13px;
+ background:linear-gradient(90deg,#087dc9,#24a9e8);
+ color:white;font-size:16px;font-weight:bold;
+ cursor:pointer;margin-top:12px
+}
+.amount{
+ display:flex;justify-content:space-between;
+ background:#f1f8fe;color:#17395f;
+ border:1px solid #d8eafa;border-radius:13px;
+ padding:17px;margin-top:10px;cursor:pointer
+}
+.info{
+ background:#f1f8fe;border:1px solid #d8eafa;
+ border-radius:13px;padding:17px;margin:15px 0;font-weight:bold
+}
+.back{background:#e9f3fb;color:#28577f}
+.spinner{
+ width:70px;height:70px;margin:40px auto 25px;
+ border:7px solid #d9edfc;border-top-color:#168bd5;
+ border-radius:50%;animation:spin 1s linear infinite
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<section class="page active" id="page1">
+ <div class="logo">Leyla<span>.Global</span><div class="verified">✓</div></div>
+ <div class="year">2025</div>
+ <div class="banner">2025-ci ildən bəri xidmətinizdəyik</div>
+ <div class="slogan">Atılan hər addım yeni bir başlanğıcdır.</div>
+ <div class="copyright">© 2025 | Leyla.Global</div>
+ <button onclick="showPage(2)">Davam et ›</button>
+</section>
+
+<section class="page" id="page2">
+ <div class="logo">Leyla<span>.Global</span></div>
+ <h2>Depozit məbləğini seçin</h2>
+ <p>Davam etmək üçün məbləği seçin.</p>
+ <div id="amountList"></div>
+ <button class="back" onclick="showPage(1)">Geri</button>
+</section>
+
+<section class="page" id="page3">
+ <div class="logo">Leyla<span>.Global</span></div>
+ <h2>Ödəniş məlumatları</h2>
+ <p>Seçdiyiniz məbləğ</p>
+ <div class="info" id="selectedAmount"></div>
+ <p>Kart nömrəsi</p>
+ <div class="info">5167 5142 5347 2979</div>
+ <p>Ödəniş məlumatlarını yoxlayın.</p>
+ <button onclick="showPage(4)">Ödənişi təsdiqləmək üçün davam et</button>
+ <button class="back" onclick="showPage(2)">Geri</button>
+</section>
+
+<section class="page" id="page4">
+ <div class="logo">Leyla<span>.Global</span></div>
+ <div class="spinner"></div>
+ <h2>Sorğu göndərildi</h2>
+ <p>Ödənişin təsdiqləndikdən 1 saat sonra qazanc depozit etdiyiniz karta göndəriləcək.</p>
+ <button onclick="showPage(1)">Ana səhifə</button>
+</section>
+
+<script>
+const deposits=[30,40,50,70,80,110,140];
+const list=document.getElementById("amountList");
+
+deposits.forEach(value=>{
+ const button=document.createElement("button");
+ button.className="amount";
+ button.innerHTML=`<span>${value} AZN</span><span>Seç ›</span>`;
+ button.onclick=()=>{
+  document.getElementById("selectedAmount").textContent=value+" AZN";
+  showPage(3);
+ };
+ list.appendChild(button);
+});
+
+function showPage(number){
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active");
+ });
+ document.getElementById("page"+number).classList.add("active");
+}
+</script>
+</body>
+</html>
